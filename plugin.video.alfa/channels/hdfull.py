@@ -63,6 +63,8 @@ canonical = {
              'data_js': '', 'domains_test': 0, 'host_alt_findb': [1, 2, 6]
             }
 host = canonical['host'] or canonical['host_alt'][0]
+if not host.endswith('/'):
+    host += '/'
 host_thumb = 'https://hdfullcdn.cc/'
 _silence = config.get_setting('silence_mode', channel=canonical['channel'])
 
